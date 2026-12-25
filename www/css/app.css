@@ -66,3 +66,27 @@ body:has(.aaa-shell){background:#100c1b;color:#f5f0ff;min-height:100dvh}main:has
 .battle-shell .battle-moves button{background:transparent!important;color:#26382e!important;border:0!important;border-radius:2px!important;box-shadow:none!important;text-align:left;min-height:30px!important;padding:3px 5px!important;font-size:13px!important}
 .battle-shell .battle-moves button:before{content:'▸ ';color:#435447}.battle-shell .battle-moves button:active{background:#d6e2bf!important}.battle-shell .battle-moves button:disabled{opacity:.4}
 .battle-shell>[data-hub=home]{background:transparent!important;color:#435447!important;box-shadow:none!important;border:1px solid #87927e!important;border-radius:4px!important;min-height:30px!important;padding:4px!important;font-size:12px!important}
+
+/* Unified original handheld RPG visual system */
+:root{--rpg-ink:#253b43;--rpg-paper:#fffbed;--rpg-line:#536b70;--rpg-blue:#246b9a;--rpg-green:#397b55;--rpg-gold:#f5cf73}
+body,body:has(.aaa-shell),body:has(.home-modes){color:var(--rpg-ink)!important;background:linear-gradient(180deg,#c8e5f0,#e5edce 70%,#c7d9ad)!important;color-scheme:light}
+main{padding:12px}h1,h2,h3{color:var(--rpg-ink);text-shadow:none;transform:none}small{color:#465e65}
+.aaa-shell,.hub-shell,.home-layout{color:var(--rpg-ink)!important}
+.aaa-shell :is(.aaa-panel,.aaa-details,.aaa-hero,.aaa-record),.hub-shell section,.home-layout section,.home-details,.voice-panel{background:var(--rpg-paper)!important;color:var(--rpg-ink)!important;border:2px solid var(--rpg-line)!important;border-radius:8px!important;box-shadow:0 3px 0 #536b7040!important}
+.aaa-shell .aaa-hero{padding:12px 8px}.aaa-hero .aaa-orbit{display:none}.aaa-shell .aaa-hero p,.aaa-shell .aaa-record span,.aaa-shell .aaa-top,.aaa-shell .aaa-edition{color:var(--rpg-ink)!important}
+.aaa-shell :is(button,select,input:not([type=range]):not([type=checkbox]),textarea),.hub-shell :is(button,select,input,textarea),.home-layout :is(button,select,input,textarea){border-radius:6px!important;border:2px solid var(--rpg-line)!important;box-shadow:0 2px 0 #536b7040!important}
+.aaa-shell button,.hub-shell button,.home-layout button{background:#e5eedc!important;color:var(--rpg-ink)!important}
+.aaa-shell :is(input,select,textarea),.hub-shell :is(input,select,textarea),.home-layout :is(input,select,textarea){background:#fffef7!important;color:var(--rpg-ink)!important}
+.aaa-shell :is(.aaa-play,.aaa-cat.selected,.mode-card.selected),.home-layout .mode-card.selected,.hub-shell button[data-hub=start]{background:var(--rpg-blue)!important;color:white!important;border-color:#184c70!important}
+.aaa-shell :is(.aaa-cat,.mode-card,.aaa-mode,.aaa-test,.aaa-add),.hub-select button{background:#fffbed!important;color:var(--rpg-ink)!important;border:2px solid var(--rpg-line)!important;border-radius:7px!important}
+.aaa-shell :is(.aaa-cat.selected,.mode-card.selected,.aaa-mode.selected){background:#d1e8b8!important;color:#253b43!important;border-color:#397b55!important}
+.aaa-shell :is(.aaa-cat small,.aaa-details summary span,.aaa-setting span,.aaa-toggle span,.aaa-range span,.aaa-record b,.aaa-team-num),.hub-shell small{color:#344e55!important}
+.aaa-shell :is(.aaa-footer,.aaa-bottom,.aaa-dock),.home-footer{background:#f8f5e6!important;border-top:2px solid var(--rpg-line)!important;backdrop-filter:none!important}
+.hub-select{gap:8px}.hub-select button{min-height:52px}.hub-select button:last-child{background:#d4e9c1!important}
+.hub-shell .humor-card,.hub-shell .creature-card{background:#fffbed!important;color:var(--rpg-ink)!important;border:2px solid var(--rpg-line)!important;border-radius:7px!important}
+.world-shell .world-map{border:3px solid var(--rpg-line);border-radius:4px}.world-shell .world-pad button{background:#d7e6e8!important;font-size:22px}
+.game:not(.good):not(.skip){background:linear-gradient(#276b92,#174d6d)!important;color:white}.game .word{color:white;text-shadow:0 2px #16394f}.game button{border-radius:6px;border:2px solid #e7f0e4;background:#fffbed;color:#253b43}
+.score-grid div,.reward-medals>div,.rank-card{background:#fffbed;color:var(--rpg-ink);border:1px solid var(--rpg-line);border-radius:6px}.score-grid strong{color:#286e48}.reward-banner{color:#76551b}
+.aaa-shell button:focus-visible,.hub-shell button:focus-visible{outline:3px solid #175e9c;outline-offset:2px}
+.hub-shell.battle-shell .battle-moves button{background:transparent!important;color:#26382e!important;border:0!important;box-shadow:none!important}
+.hub-shell.battle-shell .retro-status{background:#fffce9!important;color:#26382e!important}
