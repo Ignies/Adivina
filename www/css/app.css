@@ -167,3 +167,5 @@ html{color-scheme:light}body{color-scheme:light!important}body:has(.aaa-shell) .
 @media(prefers-reduced-motion:reduce){.battle-arena .retro-sprite.faint-fx,.battle-impact{animation:none!important}.battle-impact{background:none;box-shadow:none}.battle-arena .creature-hp i{transition:none!important}}
 
 .world-pixel-canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:2;pointer-events:none}.world-camera[data-tiles=kenney]>.world-tile{visibility:hidden}.world-player svg{image-rendering:pixelated}.world-player .walk-left,.world-player .walk-right{transform-box:fill-box;transform-origin:center top}
+
+.training-info{font-size:12px;font-weight:600;color:#344e55;background:#e5eedc;padding:6px}.world-player.walking .walk-left{animation:foot-step .15s alternate 2}.world-player.walking .walk-right{animation:foot-step .15s alternate-reverse 2}@keyframes foot-step{to{transform:translateY(-1.5px)}}@media(prefers-reduced-motion:reduce){.world-player.walking .walk-left,.world-player.walking .walk-right{animation:none}}

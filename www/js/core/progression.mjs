@@ -1,0 +1,7 @@
+// Persistent creature training. Base procedural cards remain deterministic.
+export const MAX_XP=96040;
+export function normalizeTraining(raw){let xp=Number.isFinite(raw?.xp)?Math.max(0,Math.min(MAX_XP,Math.trunc(raw.xp))):0,level=Math.min(50,1+Math.floor(Math.sqrt(xp/40))),stage=Math.min(level>=20?2:level>=10?1:0,Number.isInteger(raw?.stage)?Math.max(0,raw.stage):0);return {xp,level,stage}}
+export function canEvolve(raw){let p=normalizeTraining(raw);return p.stage===0&&p.level>=10||p.stage===1&&p.level>=20}
+export function trainCollection(c,ids,xp){if(!Number.isFinite(xp)||xp<=0)return c;let profiles={...c.profiles};for(let id of new Set(ids)){if(!c.ids.includes(id))continue;let p=normalizeTraining(Object.hasOwn(profiles,id)?profiles[id]:null);Object.defineProperty(profiles,id,{value:normalizeTraining({...p,xp:p.xp+Math.trunc(xp)}),enumerable:true,writable:true,configurable:true})}return {...c,profiles}}
+export function evolveCollection(c,id){if(!c.ids.includes(id))return c;let p=normalizeTraining(Object.hasOwn(c.profiles||{},id)?c.profiles[id]:null);if(!canEvolve(p))return c;return {...c,profiles:{...c.profiles,[id]:normalizeTraining({...p,stage:p.stage+1})}}}
+export function trainedCard(card,raw){let p=normalizeTraining(raw);if(!p.xp&&!p.stage)return {...card,level:1,stage:0};let factor=1+(p.level-1)*.018+p.stage*.06;return {...card,level:p.level,stage:p.stage,hp:Math.round(card.hp*factor),attack:Math.round(card.attack*factor),defense:Math.round(card.defense*factor),speed:Math.round(card.speed*(1+(p.level-1)*.01+p.stage*.035))}}
