@@ -150,3 +150,18 @@ html{color-scheme:light}body{color-scheme:light!important}body:has(.aaa-shell) .
 @keyframes grass-sway{from{rotate:-2deg}to{rotate:3deg}}
 @keyframes water-shimmer{to{filter:brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){.world-fx>i,.world-tile svg,.world-tile svg g,.world-tile svg path{animation:none!important}}
+
+/* Pokey compositor, camera and turn choreography */
+.world-map{display:block!important;position:relative;aspect-ratio:1;overflow:hidden;contain:layout paint;isolation:isolate}
+.world-camera{position:absolute;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-template-rows:repeat(13,minmax(0,1fr));width:118.181818%;height:118.181818%;left:-9.090909%;top:-9.090909%;will-change:transform}
+.world-map .world-player{position:absolute;top:auto;right:auto;left:45.4545%;bottom:45.4545%;width:9.0909%;height:11.3636%;z-index:4;background:none!important;outline:0!important;box-shadow:none!important;pointer-events:none}
+.world-player svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 1px #17352266)}
+.world-shader{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.shader-active .world-fx{display:none}
+.battle-arena[data-busy=true] .retro-status .creature-hp i{transition:width .26s ease-out}
+.battle-arena .retro-sprite.faint-fx{animation:retro-faint .44s ease-in forwards}
+@keyframes retro-faint{0%{opacity:1;translate:0 0}32%{opacity:.25;translate:5px 0}55%{opacity:1}100%{opacity:0;translate:0 18px}}
+.battle-impact{position:absolute;z-index:4;pointer-events:none;top:24%;left:28%;width:44%;aspect-ratio:1;display:grid;place-items:center;color:#3a2730;font:900 clamp(14px,5vw,24px)/1 system-ui;text-shadow:1px 1px #fff,-1px -1px #fff;border-radius:50%;background:radial-gradient(circle,#fff9 0 10%,var(--fx-color) 14% 24%,transparent 46%);animation:impact-pop .44s ease-out both}
+.battle-impact.elemental{background:radial-gradient(circle,#fff 0 5%,var(--fx-color) 15% 35%,transparent 62%);box-shadow:0 0 14px var(--fx-color)}
+@keyframes impact-pop{0%{scale:.25;opacity:0}35%{scale:1;opacity:1}100%{scale:1.55;opacity:0;translate:0 -12px}}
+@media(prefers-reduced-motion:reduce){.battle-arena .retro-sprite.faint-fx,.battle-impact{animation:none!important}.battle-impact{background:none;box-shadow:none}.battle-arena .creature-hp i{transition:none!important}}
