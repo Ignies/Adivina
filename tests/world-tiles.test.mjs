@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {atlasRect,roadIndex} from '../www/js/ui/world-tiles.mjs';
+test('verified packed atlas geometry and path autotile indices',()=>{assert.deepEqual(atlasRect(28),{x:64,y:32,w:16,h:16});assert.deepEqual(atlasRect(131),{x:176,y:160,w:16,h:16});assert.equal(roadIndex(true,true,true,true),25);assert.equal(roadIndex(false,true,false,true),12);assert.equal(roadIndex(true,false,true,false),38)});

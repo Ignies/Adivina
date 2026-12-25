@@ -10,7 +10,7 @@ try{
  await mkdir('qa-artifacts',{recursive:true});
  browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const p=await browser.newPage(options),errors=[];p.on('pageerror',e=>errors.push(e.message));
- await enter(p);await p.locator('.world-map[data-renderer=webgl]').waitFor({timeout:10000});assert.equal(await p.locator('.world-camera .world-tile').count(),169);assert.equal(await p.locator('.world-player svg').count(),1);
+ await enter(p);await p.locator('.world-map[data-renderer=webgl]').waitFor({timeout:10000});assert.equal(await p.locator('.world-camera .world-tile').count(),169);await p.locator('.world-camera[data-tiles=kenney] .world-pixel-canvas').waitFor();assert.equal(await p.locator('.world-pixel-canvas').evaluate(c=>c.width),208);assert.equal(await p.locator('.world-player svg').count(),1);
  await p.waitForFunction(()=>Number(document.querySelector('.world-shader')?.dataset.frames)>2);
  await p.screenshot({path:'qa-artifacts/pokey-overworld-webgl.png'});
  // Render each weather using the actual shader and read alpha pixels, not just CSS.
