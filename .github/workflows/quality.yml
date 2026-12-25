@@ -30,6 +30,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
       - run: node tests/browser-quality.mjs
+      - run: node tests/browser-update.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

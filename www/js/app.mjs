@@ -7,13 +7,14 @@ import {TiltSensor} from './services/sensor.mjs';
 import {renderLobby,fillVoices} from './ui/lobby.mjs';
 import {copy,renderReady,renderCountdown,renderPlay,showWord,showAnswer,showHint,syncPlay,syncSensor,renderResult,renderFinal,renderTest} from './ui/game.mjs';
 const app=document.querySelector('#app'),categories=Object.keys(bank),storage=(()=>{try{return globalThis.localStorage}catch{return null}})();
-let cfg=loadConfig(storage,categories),engine=new GameEngine(),open=new Set(),testMode=false,lastTick=null,displayScore=0,scoreAnimation=0,loop=null;
+let cfg=loadConfig(storage,categories),engine=new GameEngine(),open=new Set(),testMode=false,lastTick=null,displayScore=0,scoreAnimation=0,loop=null,updatePending=false,reloading=false;
 const audio=new AudioService(()=>cfg),sensor=new TiltSensor({settings:()=>cfg,onGesture:ok=>respond(ok?'correct':'skip')});
 function save(){saveConfig(storage,cfg)}
 function recordKey(){return 'adivina-record-'+(cfg.kids?'kids':'classic')}
 function getRecord(){try{return Math.max(0,Number(storage.getItem(recordKey()))||0)}catch{return 0}}
 function putRecord(v){try{storage.setItem(recordKey(),String(v))}catch{}}
-function home(){testMode=false;engine.reset();sensor.leave();audio.stopSpeech();stopLoop();document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices()})}
+function maybeReload(){if(updatePending&&!reloading&&engine.phase==='setup'&&!testMode){reloading=true;location.reload();return true}return false}
+function home(){testMode=false;engine.reset();sensor.leave();audio.stopSpeech();stopLoop();if(maybeReload())return;document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices()})}
 function refreshLobby(){document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices()})}
 function start(){cfg=normalize(cfg,categories);audio.unlock();let pool=cfg.cats.flatMap(k=>wordsFor(cfg,k));if(!engine.start(cfg,pool)){open.add('cats');refreshLobby();alert(copy(cfg).noWords);return}save();testMode=false;audio.stopSpeech();renderReady(app,engine)}
 function begin(){if(engine.phase!=='ready')return;audio.unlock();sensor.setMode('calibrate');sensor.permissions();sensor.landscape();displayScore=0;lastTick=null;renderCountdown(app,engine);handle(engine.begin(Date.now()));startLoop()}
@@ -31,4 +32,4 @@ app.addEventListener('input',change);app.addEventListener('change',change);globa
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target?.matches?.('input,select,textarea,button,[contenteditable]'))return;if(engine.phase==='play'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();respond(e.key==='ArrowUp'?'correct':'skip')}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.stopSpeech();else if(!testMode&&['countdown','play','feedback'].includes(engine.phase))frame()});
 home();
-if('serviceWorker'in navigator&&isSecureContext){let hadController=!!navigator.serviceWorker.controller,reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController&&!reloading&&engine.phase==='setup'&&!testMode){reloading=true;location.reload()}});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
+if('serviceWorker'in navigator&&isSecureContext){let hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController){updatePending=true;maybeReload()}hadController=!!navigator.serviceWorker.controller});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}
