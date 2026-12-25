@@ -1,4 +1,4 @@
-name: Deploy Adivina
+name: Deploy MiniS
 on:
   push:
     branches: [main]
@@ -29,6 +29,12 @@ jobs:
         run: python3 scripts/import-kenney.py
       - name: Import official Kenney audio packs
         run: python3 scripts/import-audio.py
+      - name: Audit external resources
+        run: python3 scripts/audit-resources.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resource-audit
+          path: www/assets/resource-report.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
