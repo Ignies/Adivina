@@ -33,7 +33,7 @@ try{
  assert.equal(await page.locator('[data-config=wordLimit]').inputValue(),'1');
  await page.setViewportSize({width:844,height:390});
  await page.locator('[data-action=start]').click();await page.locator('[data-action=begin]').click();
- await page.locator('[data-action=correct]').waitFor({timeout:7000});await page.screenshot({path:'qa-artifacts/game-844.png'});
+ await page.locator('[data-action=correct]').waitFor({timeout:7000});const gameBox=await page.locator('#game').boundingBox(),centerBox=await page.locator('.show-center').boundingBox();assert.ok(gameBox&&centerBox&&centerBox.width>=gameBox.width*.9,'HUD must occupy the full landscape width');assert.ok(Math.abs(centerBox.x+centerBox.width/2-(gameBox.x+gameBox.width/2))<8,'word panel must be centered');await page.screenshot({path:'qa-artifacts/game-844.png'});
  await page.evaluate(()=>document.activeElement?.blur());await page.keyboard.press('ArrowUp');
  await page.locator('[data-action=continue]').waitFor({timeout:5000});assert.equal(await page.locator('.score-grid strong').first().innerText(),'10');
  await page.screenshot({path:'qa-artifacts/result-844.png',fullPage:true});
