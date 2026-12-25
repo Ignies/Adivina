@@ -38,3 +38,9 @@ jobs:
           name: browser-quality-evidence
           path: qa-artifacts/
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: adivina-development-web
+          path: www/
+          if-no-files-found: error
