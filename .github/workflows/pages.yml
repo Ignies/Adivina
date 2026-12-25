@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack and validate creature artwork
         run: python3 scripts/unpack-art.py
+      - name: Import Kenney CC0 asset packs
+        run: python3 scripts/import-kenney.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
