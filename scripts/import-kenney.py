@@ -1,6 +1,6 @@
 import urllib.request,zipfile,io,pathlib
 root=pathlib.Path('www/assets/kenney')
-packs={'tiny-town':'https://kenney.nl/media/pages/assets/tiny-town/a415fbeb49-1735736916/kenney_tiny-town.zip','tiny-dungeon':'https://kenney.nl/media/pages/assets/tiny-dungeon/f8422efb44-1674742415/kenney_tiny-dungeon.zip'}
+packs={'tiny-town':'https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/0bad91b963b136b84068c03b000397c38b8c9390/packs/tiny-town.zip','tiny-dungeon':'https://raw.githubusercontent.com/bill2432/kenney-2d-mirror/0bad91b963b136b84068c03b000397c38b8c9390/packs/tiny-dungeon.zip'}
 for name,url in packs.items():
     try:
         data=urllib.request.urlopen(url,timeout=30).read(5_000_001)

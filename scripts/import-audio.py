@@ -10,6 +10,7 @@ for pack in ['rpg-audio','impact-sounds','interface-sounds','ui-audio','digital-
         markup=urllib.request.urlopen(req,timeout=25).read(2_000_000).decode()
         links=[urllib.parse.urljoin(page,html.unescape(x)) for x in re.findall(r'href=["\']([^"\']+\.zip(?:\?[^"\']*)?)["\']',markup,re.I)]
         links=[x for x in links if urllib.parse.urlparse(x).hostname in ('kenney.nl','www.kenney.nl')]
+        if not links and pack=='rpg-audio': links=['https://opengameart.org/sites/default/files/RPGsounds_Kenney.zip']
         if not links: raise ValueError('No official ZIP link')
         data=urllib.request.urlopen(links[0],timeout=60).read(40_000_001)
         if len(data)>40_000_000: raise ValueError('Archive too large')
