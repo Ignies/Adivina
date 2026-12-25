@@ -90,3 +90,9 @@ main{padding:12px}h1,h2,h3{color:var(--rpg-ink);text-shadow:none;transform:none}
 .aaa-shell button:focus-visible,.hub-shell button:focus-visible{outline:3px solid #175e9c;outline-offset:2px}
 .hub-shell.battle-shell .battle-moves button{background:transparent!important;color:#26382e!important;border:0!important;box-shadow:none!important}
 .hub-shell.battle-shell .retro-status{background:#fffce9!important;color:#26382e!important}
+
+/* WCAG contrast on light handheld surfaces */
+.aaa-shell .aaa-mode .aaa-mode-copy strong,.aaa-shell .aaa-mode .aaa-mode-copy small,.aaa-shell .aaa-quick-cell label,.aaa-shell .aaa-limit-note,.aaa-shell .aaa-footer-info span{color:#253b43!important;opacity:1!important;text-shadow:none!important}
+.aaa-shell .aaa-quick-cell,.aaa-shell .aaa-limit-note,.aaa-shell .aaa-footer-info{background:#fffbed!important;color:#253b43!important}
+.aaa-shell .aaa-footer-info span{background:#fffbed!important}
+.aaa-shell .aaa-mode .aaa-mode-copy{background:transparent!important}
