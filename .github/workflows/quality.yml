@@ -31,6 +31,7 @@ jobs:
       - run: node tests/browser-smoke.mjs
       - run: node tests/browser-quality.mjs
       - run: node tests/browser-update.mjs
+      - run: node tests/browser-hangman.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
