@@ -1,0 +1,50 @@
+name: AAA quality checks
+on:
+  push:
+    branches: ['aaa/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax
+        run: find www/js -name '*.mjs' -print0 | xargs -0 -n1 node --check
+      - name: Unit tests
+        run: node --test tests/*.test.mjs
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1 axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/browser-smoke.mjs
+      - run: node tests/browser-quality.mjs
+      - run: node tests/browser-update.mjs
+      - run: node tests/browser-hangman.mjs
+      - run: node tests/browser-audio.mjs
+      - run: node tests/browser-progression.mjs
+      - run: node tests/browser-hub.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-quality-evidence
+          path: qa-artifacts/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: adivina-development-web
+          path: www/
+          if-no-files-found: error

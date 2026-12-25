@@ -1,0 +1,5 @@
+
+export const ART_NAMES=Object.freeze(['mode-classic','mode-kids','mode-voice-hangman','mode-coop','mode-survival','category-animals','category-food','category-objects','category-jobs','category-movies','category-geography','category-games','category-christmas','category-sports','category-custom','medal-speed','medal-combo','medal-accuracy','medal-wisdom','trophy-champion','crown-record','badge-achievement','timer','microphone','podium']);
+export const CATEGORY_ART=Object.freeze(ART_NAMES.slice(5,14));
+export function sprite(name,fallback=''){let i=ART_NAMES.indexOf(name);if(i<0)return fallback;return '<span class="art-sprite" aria-hidden="true" style="--art-x:'+(i%5*25)+'%;--art-y:'+(Math.floor(i/5)*25)+'%"><span class="art-fallback">'+fallback+'</span></span>'}
+export function enableArt(env=globalThis){if(!env.Image||!env.document)return;let im=new env.Image();im.onload=()=>env.document.documentElement.classList.add('art-ready');im.src=new URL('../../assets/art/atlas.webp',import.meta.url).href}
