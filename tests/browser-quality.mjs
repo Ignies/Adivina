@@ -13,7 +13,7 @@ try{
  browser=await chromium.launch({headless:true,args:['--no-sandbox']});
  let context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'allow'}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
- await page.goto(url);if(await page.locator('.launcher-view').count())await page.locator('[data-action=mode][data-value="0"]').click();await page.locator('.aaa-play').waitFor();
+ await page.goto(url);if(await page.locator('.launcher-view').count())await (async()=>{if(!await page.locator('[data-action=mode][data-value="0"]').isVisible())await page.locator('[data-action=launcher]').click();await page.locator('[data-action=mode][data-value="0"]').click()})();await page.locator('.aaa-play').waitFor();
  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});
  await page.screenshot({path:'qa-artifacts/lobby-390.png',fullPage:true});
  await page.addScriptTag({path:axePath});
@@ -26,9 +26,9 @@ try{
  }
  await page.setViewportSize({width:390,height:844});
  await page.locator('[data-config=lang]').selectOption('ca');
- await page.locator('[data-action=mode][data-value="1"]').click();
+ await (async()=>{if(!await page.locator('[data-action=mode][data-value="1"]').isVisible())await page.locator('[data-action=launcher]').click();await page.locator('[data-action=mode][data-value="1"]').click()})();
  await page.locator('[data-config=wordLimit]').fill('1');await page.locator('[data-config=wordLimit]').press('Tab');
- await context.setOffline(true);await page.reload();if(await page.locator('.launcher-view').count())await page.locator('[data-action=mode][data-value="0"]').click();await page.locator('.aaa-play').waitFor();
+ await context.setOffline(true);await page.reload();if(await page.locator('.launcher-view').count())await (async()=>{if(!await page.locator('[data-action=mode][data-value="0"]').isVisible())await page.locator('[data-action=launcher]').click();await page.locator('[data-action=mode][data-value="0"]').click()})();await page.locator('.aaa-play').waitFor();
  assert.equal(await page.locator('[data-config=lang]').inputValue(),'ca');
  assert.equal(await page.locator('[data-config=wordLimit]').inputValue(),'1');
  await page.setViewportSize({width:844,height:390});
@@ -37,7 +37,7 @@ try{
  await page.evaluate(()=>document.activeElement?.blur());await page.keyboard.press('ArrowUp');
  await page.locator('[data-action=continue]').waitFor({timeout:5000});assert.equal(await page.locator('.score-grid strong').first().innerText(),'10');
  await page.screenshot({path:'qa-artifacts/result-844.png',fullPage:true});
- await page.locator('[data-action=continue]').click();await page.locator('[data-action=home]').click();if(await page.locator('.launcher-view').count())await page.locator('[data-action=mode][data-value="0"]').click();await page.locator('.aaa-play').waitFor();
+ await page.locator('[data-action=continue]').click();await page.locator('[data-action=home]').click();if(await page.locator('.launcher-view').count())await (async()=>{if(!await page.locator('[data-action=mode][data-value="0"]').isVisible())await page.locator('[data-action=launcher]').click();await page.locator('[data-action=mode][data-value="0"]').click()})();await page.locator('.aaa-play').waitFor();
  assert.deepEqual(errors,[]);await context.setOffline(false);
  const critical=audit.violations.filter(x=>x.impact==='critical'||x.impact==='serious');
  assert.equal(critical.length,0,'serious accessibility violations: '+critical.map(x=>x.id).join(', '));

@@ -14,7 +14,7 @@ import {TiltSensor} from './services/sensor.mjs';
 import {renderLobby,fillVoices} from './ui/lobby.mjs';
 import {copy,renderReady,renderCountdown,renderPlay,showWord,showAnswer,showHint,syncPlay,syncSensor,renderResult,renderFinal,renderTest} from './ui/game.mjs';
 const app=document.querySelector('#app'),categories=Object.keys(bank),storage=(()=>{try{return globalThis.localStorage}catch{return null}})();
-let launcher=true;let cfg=loadConfig(storage,categories),engine=new GameEngine(),open=new Set(),testMode=false,lastTick=null,displayScore=0,scoreAnimation=0,loop=null,updatePending=false,reloading=false;
+let launcher=(()=>{try{return sessionStorage.getItem('adivina-screen')!=='setup'}catch{return true}})();let cfg=loadConfig(storage,categories),engine=new GameEngine(),open=new Set(),testMode=false,lastTick=null,displayScore=0,scoreAnimation=0,loop=null,updatePending=false,reloading=false;
 const audio=new AudioService(()=>cfg),sensor=new TiltSensor({settings:()=>cfg,onGesture:ok=>respond(ok?'correct':'skip')});
 const hangman=new HangmanController({app,audio,onHome:()=>home(),onComplete:g=>addRecord(storage,matchRecord(g,'hangman'))});
 const hubGames=new HubGames({app,audio,config:()=>cfg,onHome:()=>home()});
@@ -23,8 +23,8 @@ function recordKey(){return 'adivina-record-'+(cfg.kids?'kids':'classic')}
 function getRecord(){try{return Math.max(0,Number(storage.getItem(recordKey()))||0)}catch{return 0}}
 function putRecord(v){try{storage.setItem(recordKey(),String(v))}catch{}}
 function maybeReload(){if(updatePending&&!reloading&&engine.phase==='setup'&&!testMode&&!hangman.active&&!hubGames.active){reloading=true;location.reload();return true}return false}
-function home(){launcher=true;hubGames.leave();hangman.leave();testMode=false;engine.reset();sensor.leave();audio.stopSpeech();stopLoop();if(maybeReload())return;document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices(),launcher})}
-function refreshLobby(){document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices(),launcher})}
+function home(){launcher=true;try{sessionStorage.setItem('adivina-screen','launcher')}catch{}hubGames.leave();hangman.leave();testMode=false;engine.reset();sensor.leave();audio.stopSpeech();stopLoop();if(maybeReload())return;document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices(),launcher})}
+function refreshLobby(){try{sessionStorage.setItem('adivina-screen',launcher?'launcher':'setup')}catch{}document.documentElement.lang=cfg.lang;renderLobby(app,cfg,{open,record:getRecord(),voices:audio.voices(),launcher})}
 function start(){audio.stopEffects();audio.stopMusic();cfg=normalize(cfg,categories);audio.unlock();if(cfg.gameMode==='hangman'){save();if(!hangman.start(cfg)){open.add('cats');refreshLobby();alert(copy(cfg).noWords)}return}let pool=buildPool(cfg,wordsFor).map(x=>x.word);if(!engine.start(cfg,pool)){open.add('cats');refreshLobby();alert(copy(cfg).noWords);return}save();testMode=false;audio.stopSpeech();renderReady(app,engine)}
 function begin(){if(engine.phase!=='ready')return;audio.unlock();sensor.setMode('calibrate');sensor.permissions();sensor.landscape();displayScore=0;lastTick=null;renderCountdown(app,engine);handle(engine.begin(Date.now()));startLoop()}
 function respond(outcome){handle(engine.answer(outcome,Date.now()))}
