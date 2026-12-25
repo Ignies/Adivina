@@ -14,13 +14,13 @@ try{
  await page.goto(url);await page.locator('.aaa-play').waitFor();await page.waitForFunction(()=>!!navigator.serviceWorker.controller,{},{timeout:15000});
  await page.locator('[data-config=wordLimit]').fill('1');await page.locator('[data-config=wordLimit]').press('Tab');
  await page.locator('[data-action=start]').click();await page.locator('[data-action=begin]').click();await page.locator('[data-action=correct]').waitFor({timeout:7000});
- const old=await readFile(join(dir,'sw.js'),'utf8');await writeFile(join(dir,'sw.js'),old.replace("adivina-aaa-beta1-r1","adivina-update-test"));
+ const old=await readFile(join(dir,'sw.js'),'utf8');await writeFile(join(dir,'sw.js'),old.replace("adivina-hub-beta1","adivina-update-test"));
  const html=await readFile(join(dir,'index.html'),'utf8');await writeFile(join(dir,'index.html'),html.replace('<main id="app">','<meta name="qa-update-marker" content="new"><main id="app">'));
  await page.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();let ready=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));await r.update();await ready});
  assert.equal(await page.locator('[data-action=correct]').count(),1);assert.equal(await page.locator('meta[name=qa-update-marker]').count(),0);
  await page.locator('[data-action=correct]').click();await page.locator('[data-action=continue]').waitFor({timeout:5000});await page.locator('[data-action=continue]').click();await page.locator('[data-action=home]').click();
  await page.waitForFunction(()=>document.querySelector('meta[name=qa-update-marker]')?.content==='new',{},{timeout:15000});
  await page.locator('.aaa-play').waitFor();assert.equal(await page.locator('[data-config=wordLimit]').inputValue(),'1');
- const cacheKeys=await page.evaluate(()=>caches.keys());assert.ok(cacheKeys.includes('adivina-update-test'));assert.ok(!cacheKeys.includes('adivina-aaa-beta1-r1'));assert.deepEqual(errors,[]);
+ const cacheKeys=await page.evaluate(()=>caches.keys());assert.ok(cacheKeys.includes('adivina-update-test'));assert.ok(!cacheKeys.includes('adivina-hub-beta1'));assert.deepEqual(errors,[]);
  console.log('Update during active play deferred until lobby; settings and new cache retained');
 }finally{await browser?.close();server.kill();await rm(dir,{recursive:true,force:true})}
