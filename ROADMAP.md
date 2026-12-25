@@ -65,3 +65,16 @@ Each work package uses the same scorecard: visual/design 15%, layout/UX 15%, fun
 - Recognize the selected ES/CA/EN locale, including spoken letter names, alternate pronunciations and accent normalization without conflating ñ/n or ç/c. Ambiguous/low-confidence recognition and unintelligible audio must not consume attempts; show the recognized guess and allow confirmation/correction. No penalty for silence or unavailable API. Pause recognition while announcer/SFX plays to prevent self-triggering; resume only according to the explicit mic interaction.
 - Prefer supported on-device speech recognition; browser/platform network requirements must be disclosed and keyboard fallback must remain fully usable offline. Never claim offline voice recognition without device evidence. No audio retention in app.
 - Acceptance: real-device recognition tests for vowels/consonants, locale variations, whole-word guesses, noise, denied permission, unavailable recognition, duplicate letters and voice/SFX interaction; voice UX, recognition reliability and audio quality each >8/10. Kids mode requires age-appropriate mic controls and no pressure for pronunciation errors.
+
+### W04 — Original cohesive illustration atlas
+- One square 5×5 transparent spritesheet, equal cells, no captions, grid lines or embedded text. Consistent 2.5D game-show collectible art: faceted bevels, violet/indigo bases, lavender rim lighting, lime highlights, restrained gold for awards, consistent camera and lighting. Keep each subject within its cell with generous transparent padding. No emoji look.
+- Atlas order (left to right, top to bottom):
+  1. classic lightning cards; 2. kids open book + star; 3. voice hangman hidden-letter tiles + microphone; 4. cooperative interlocking cards; 5. survival stopwatch + shield.
+  6. animals paw; 7. food burger; 8. objects toolbox; 9. jobs hard hat; 10. movies clapperboard.
+  11. geography globe; 12. video games controller; 13. Christmas tree; 14. sports ball; 15. custom deck blank cards + pencil.
+  16. speed lightning medal; 17. combo flame medal; 18. accuracy target medal; 19. wisdom book medal; 20. champion trophy.
+  21. record crown; 22. achievement star badge; 23. timer; 24. microphone; 25. three-step podium.
+- Functional interface icons remain lightweight SVG; use raster atlas for illustrations, achievements and mode art. Extract with deterministic cell coordinates, verify visual alignment and padding, optimize WebP with alpha, accessible text labels, offline precaching; keep the original atlas and manifest. Acceptance includes visual cohesion, legibility at small sizes, contrast and no cropping or layout shifts; each >8/10.
+### W08 — Dynamic television-show score
+- Original instrumental adaptive music with independent master/SFX/voice/music channels; build tension from remaining round and word time; add musical layers as streak increases; smooth intensity transitions and distinct cues for ready, finish and victory. Kids soundtrack is gentler and more playful; no stressful escalation.
+- Preserve audible announcer and critical SFX through ducking and controlled dynamics. Stop or pause music when leaving/backgrounding, resume safely, no network dependency for score. Test music profile, mute, pause/resume, transition timing, audio clipping and listening on real mobile devices; each subdepartment >8/10.
