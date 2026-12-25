@@ -23,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Install pinned sprite-processing dependency
+        run: python3 -m pip install --user Pillow==11.3.0
       - name: Unpack and validate creature artwork
         run: python3 scripts/unpack-art.py
       - name: Import Kenney CC0 asset packs

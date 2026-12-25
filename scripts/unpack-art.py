@@ -24,6 +24,19 @@ for m in manifest:
 approved={'01-bestiary','02-bestiary','04-bestiary','06-bestiary','11-bestiary','12-bestiary'}
 manifest=[m for m in manifest if m['sheetId'] in approved]
 assert len(manifest)==120
+from sprite_cleanup import clean_sprite
+review=json.loads(Path('scripts/creature-directions.json').read_text())
+assert set(review)=={m['id'] for m in manifest}
+for m in manifest:
+    direction=review[m['id']]
+    m['lookDir']=direction
+    m['facingSign']={'left':-1,'right':1,'front':0}[direction]
+    m['orientationReview']='manual-contact-sheet'
+    path=str(root/m['image'])
+    assets[path],removed,size=clean_sprite(assets[path])
+    m['cleanedPixels']=removed
+    m['spriteSize']=list(size)
+print('Removed',sum(m['cleanedPixels'] for m in manifest),'detached edge/speck pixels from curated sprites')
 manifest_path=str(root/'monsters.json')
 assets={manifest_path:json.dumps(manifest).encode(),**{str(root/m['image']):assets[str(root/m['image'])] for m in manifest}}
 for name,b in assets.items():
