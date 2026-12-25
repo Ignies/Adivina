@@ -11,8 +11,13 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  verify:
+    uses: ./.github/workflows/quality.yml
+    permissions:
+      contents: read
   deploy:
-    runs-on: ubuntu-latest
+    needs: verify
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
