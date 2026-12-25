@@ -5,7 +5,7 @@ export function wordKey(value){return [...String(value??'').normalize('NFC')].fi
 export function maskWord(word,used){return [...word.normalize('NFC')].map(c=>({value:c,revealed:!(/\p{L}/u.test(c))||used.has(letterKey(c))}))}
 export class HangmanEngine{
  constructor({rng=Math.random}={}){this.rng=rng;this.phase='setup';this.cfg=null;this.turn=0;this.results=[];this.deck=[];this.pool=[]}
- start(cfg,pool){let unique=[...new Map(pool.filter(x=>x&&wordKey(x.word)).map(x=>[wordKey(x.word),x])).values()];if(!cfg.teams.length||!unique.length)return false;this.cfg={...cfg,teams:[...cfg.teams]};this.pool=unique;this.deck=[];this.results=[];this.turn=0;this.phase='ready';return true}
+ start(cfg,pool){let unique=[...new Map(pool.filter(x=>x&&wordKey(x.word)&&[...wordKey(x.word)].every(c=>ALPHABETS[cfg.lang]?.includes(c))).map(x=>[wordKey(x.word),x])).values()];if(!cfg.teams.length||!unique.length)return false;this.cfg={...cfg,teams:[...cfg.teams]};this.pool=unique;this.deck=[];this.results=[];this.turn=0;this.phase='ready';return true}
  get teamIndex(){return this.turn%this.cfg.teams.length}
  get roundIndex(){return Math.floor(this.turn/this.cfg.teams.length)+1}
  get ranking(){return this.cfg.teams.map((name,index)=>({name,index,score:this.results.filter(r=>r.teamIndex===index).reduce((n,r)=>n+r.points,0),solved:this.results.filter(r=>r.teamIndex===index&&r.won).length})).sort((a,b)=>b.score-a.score||a.index-b.index)}

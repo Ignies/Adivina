@@ -33,6 +33,7 @@ jobs:
       - run: node tests/browser-update.mjs
       - run: node tests/browser-hangman.mjs
       - run: node tests/browser-audio.mjs
+      - run: node tests/browser-progression.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
