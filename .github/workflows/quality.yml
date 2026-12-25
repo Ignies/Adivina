@@ -36,6 +36,7 @@ jobs:
       - run: node tests/browser-audio.mjs
       - run: node tests/browser-progression.mjs
       - run: node tests/browser-hub.mjs
+      - run: node tests/browser-pokey.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
