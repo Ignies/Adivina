@@ -27,6 +27,8 @@ jobs:
         run: python3 scripts/unpack-art.py
       - name: Import Kenney CC0 asset packs
         run: python3 scripts/import-kenney.py
+      - name: Import official Kenney audio packs
+        run: python3 scripts/import-audio.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
