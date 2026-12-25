@@ -128,3 +128,5 @@ html{color-scheme:light}body{color-scheme:light!important}body:has(.aaa-shell) .
 .world-tile .world-avatar{inset:auto!important;left:4%;bottom:0;width:92%;height:125%;background:none!important;outline:0!important;box-shadow:none!important;z-index:3;border-radius:0}
 .world-avatar svg{width:100%;height:100%;overflow:visible}
 .world-pad button{touch-action:manipulation;border:2px solid #536b70!important;box-shadow:0 3px 0 #a2ae9e}
+
+.world-region{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffbed;color:#253b43;border:2px solid #536b70;border-radius:6px;padding:6px 10px}.world-region small{display:block}.region-mini{width:92px;flex:none}.region-mini svg{display:block;width:100%;border:1px solid #536b70;border-radius:4px}
