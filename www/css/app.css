@@ -110,3 +110,15 @@ main{padding:12px}h1,h2,h3{color:var(--rpg-ink);text-shadow:none;transform:none}
 .launcher-hidden{display:none!important}.launcher-view .launcher-back,.launcher-view .aaa-footer{display:none!important}.launcher-view{padding-bottom:20px!important}.launcher-title{font-size:22px;margin:12px 0;color:#253b43!important}.launcher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.aaa-shell .launcher-grid button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:132px;padding:12px 8px!important;gap:6px;background:#fffbed!important;color:#253b43!important;border:2px solid #536b70!important;border-radius:8px!important}.launcher-grid .aaa-mode-art{width:60px;height:60px}.launcher-grid .aaa-mode-copy{display:flex;flex-direction:column;align-items:center}.launcher-grid .aaa-mode-check{display:none}.launcher-grid .launcher-extra svg{width:42px;height:42px}.launcher-grid strong{font-size:16px;color:#253b43!important}.launcher-grid small{font-size:12px;color:#344e55!important;opacity:1!important}.aaa-shell .launcher-grid button:last-child{grid-column:1/-1;background:#d4e9c1!important;min-height:112px}.launcher-back{margin:6px 0 12px;min-height:40px}.launcher-view .aaa-progress{width:100%}
 html{color-scheme:light}body{color-scheme:light!important}body:has(.aaa-shell) .aaa-shell,body:has(.hub-shell) .hub-shell{color-scheme:light!important}.aaa-shell :is(label,summary,strong,small,p),.hub-shell :is(label,summary,strong,small,p){text-shadow:none}
 @media(prefers-color-scheme:dark){body{background:#dbe8e2!important;color:#253b43!important}.aaa-shell,.hub-shell{color:#253b43!important}.aaa-shell :is(.aaa-panel,.aaa-details),.hub-shell section{background:#fffbed!important;color:#253b43!important}}
+
+/* Opt out of Chromium automatic darkening, not merely dark preference. */
+:root,html,body,#app,.aaa-shell,.hub-shell,.world-map,.world-tile{color-scheme:only light!important}
+.world-map{background:#a4bf77!important}
+.world-tile.field{background:#b8d88a!important}
+.world-tile.grass{background:repeating-linear-gradient(70deg,#80b45d 0 4px,#a1cf78 4px 8px)!important}
+.world-tile.path{background:#ead2a0!important}
+.world-tile.town{background:#d9c7aa!important}
+.world-tile.tree{background:radial-gradient(circle at 50% 40%,#397447 0 49%,#548b48 50% 58%,#b8d88a 60%)!important}
+.world-tile.water{background:repeating-linear-gradient(0deg,#69b7d6 0 5px,#a0d8eb 5px 7px)!important}
+.world-tile.wall{background:#536a55!important}
+.world-avatar{outline:1px solid #fffbed;box-shadow:0 2px 3px #253b43}
