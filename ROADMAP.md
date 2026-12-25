@@ -35,3 +35,9 @@ Each work package uses the same scorecard: visual/design 15%, layout/UX 15%, fun
 - Browser TTS varies by device; no guaranteed expressive voice or real device evidence.
 - v18 Pages deployment succeeded, but that is not end-to-end validation.
 - Keep one shared phone, offline-first, ES/CA/EN and no emojis. Keep the lime/lavender visual identity, no required ads or online account.
+
+## Mandatory audio quality gate (user requirement)
+- Audio is an independent, mandatory department: strictly above 8/10; it cannot be averaged away or marked N/A for an audio-related release. Evaluate SFX, announcer expressiveness, mixing/ducking, timing, and multilingual intelligibility individually above 8/10. Other applicable departments retain the same strict cut.
+- Layered audio: game SFX and announcer must coexist, not substitute for each other. Correct/skip, ready/go, clock, combo, record and final celebration have distinct SFX. Voice has priority over background/music, with controlled ducking of competing sounds; critical feedback remains audible. Avoid clipping, excessive loudness and unintelligible overlapping speech.
+- Independent controls for master, SFX, announcer and music; mute respected. Keep offline fallback and child-friendly feedback. Use the chosen ES/CA/EN language.
+- Acceptance: test ready/go, consecutive correct answers, skip/timeout, final seconds, educational clue, record and podium with voice + SFX enabled together, each muted individually, and rapid inputs. Verify on actual Android hardware before audio approval. Browser speech synthesis limitations are recorded, not treated as a quality pass. Subjective sound quality requires listening evidence.
