@@ -33,4 +33,4 @@ export {bank,translations,catNames,kidsData,aaaCopy};
 export function wordsFor(cfg,k){let i=Object.keys(bank).indexOf(k);if(i<0)return [];let lang=cfg.lang==='en'?1:cfg.lang==='ca'?2:0;return cfg.kids?kidsData.filter(x=>+x[0]===i&&x[7]<=({'3-5':5,'6-8':8,'9-12':12}[cfg.kidsAge]??12)).map(x=>x[lang+1]):lang===0?bank[k]:localized[i].map(x=>x[lang]).filter(Boolean)}
 export function clueFor(cfg,word){let i=cfg.lang==='en'?2:cfg.lang==='ca'?3:1;return kidsData.find(x=>x[i]===word)?.[i+3]||''}
 export function textFor(cfg,k){return translations[cfg.lang]?.[k]??translations.es[k]??k}
-export function categoryFor(cfg,k){return catNames[cfg.lang]?.[Object.keys(bank).indexOf(k)]||k}
+export function categoryFor(cfg,k){if(k==='custom')return ({es:'Personalizada',ca:'Personalitzada',en:'Custom'})[cfg.lang];return catNames[cfg.lang]?.[Object.keys(bank).indexOf(k)]||k}

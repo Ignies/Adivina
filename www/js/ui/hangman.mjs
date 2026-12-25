@@ -1,3 +1,4 @@
+import {buildPool} from '../core/decks.mjs';
 
 import {HangmanEngine,ALPHABETS,letterKey} from '../core/hangman.mjs';
 import {VoiceInput} from '../services/voice-input.mjs';
@@ -13,7 +14,7 @@ const button=(action,label,icon='',arg='',cls='')=>'<button class="'+cls+'" data
 export class HangmanController{
  constructor({app,audio,onHome}){this.app=app;this.audio=audio;this.onHome=onHome;this.active=false;this.engine=new HangmanEngine();this.interval=null;this.voice=null;this.pending=null;this.micState='idle';this.message='';this.clueShown=false}
  get cfg(){return this.engine.cfg}get l(){return labels[this.cfg?.lang||'es']}
- start(cfg){let pool=cfg.cats.flatMap(k=>wordsFor(cfg,k).map(word=>({word,category:k})));if(!this.engine.start(cfg,pool))return false;this.active=true;this.audio.unlock();this.ready();return true}
+ start(cfg){let pool=buildPool(cfg,wordsFor);if(!this.engine.start(cfg,pool))return false;this.active=true;this.audio.unlock();this.ready();return true}
  ready(){this.stop();this.pending=null;let g=this.engine,l=this.l;this.app.innerHTML='<div class="hang-shell"><div class="tag">'+esc(this.cfg.kids?l.kids:l.title)+'</div><h1>'+esc(this.cfg.teams[g.teamIndex])+'</h1><section>'+l.ready+'</section>'+button('begin',l.begin,'play','','wide')+button('home',l.back,'back','','wide secondary')+'</div>';this.audio.event('ready')}
  begin(){if(!this.engine.begin(Date.now()))return;this.message='';this.micState='idle';this.pending=null;this.clueShown=false;this.audio.unlock();this.voice=new VoiceInput({lang:this.cfg.lang,onState:s=>{if(!this.active||this.engine.phase!=='play')return;if(s==='ended'&&['confirm','unknown','denied','error'].includes(this.micState))return;this.micState=s;this.syncVoice()},onGuess:x=>{this.pending=x.guess;this.micState='confirm';this.syncVoice()}});this.render();this.audio.event('go');this.interval=setInterval(()=>this.tick(),100)}
  render(){let g=this.engine,l=this.l,c=this.cfg;let alphabet=[...ALPHABETS[c.lang]],vowels=alphabet.filter(x=>'AEIOU'.includes(x)),consonants=alphabet.filter(x=>!'AEIOU'.includes(x));const keys=xs=>xs.map(x=>'<button data-hang="letter" data-value="'+x+'" aria-label="'+x+'" class="hang-key '+(g.used.has(x)?g.mask.some(z=>z.revealed&&letterKey(z.value)===x)?'hit':'used':'')+'" '+(g.used.has(x)?'disabled':'')+'>'+x+'</button>').join('');
