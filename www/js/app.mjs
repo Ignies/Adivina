@@ -40,5 +40,5 @@ function change(e){let el=e.target,k=el.dataset.config;if(el.id==='catalog-files
 app.addEventListener('submit',e=>{if(hangman.active&&e.target.matches('[data-hang-form]')){e.preventDefault();hangman.submit(e.target)}});app.addEventListener('input',change);app.addEventListener('change',change);globalThis.speechSynthesis?.addEventListener?.('voiceschanged',()=>fillVoices(app,cfg,audio.voices()));
 document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||e.target?.matches?.('input,select,textarea,button,[contenteditable]'))return;if(engine.phase==='play'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();respond(e.key==='ArrowUp'?'correct':'skip')}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){audio.stopSpeech();audio.stopMusic();hangman.voice?.stop()}else if(!testMode&&['countdown','play','feedback'].includes(engine.phase))frame()});
-enableArt();home();
+enableArt();refreshLobby();
 if('serviceWorker'in navigator&&isSecureContext){let hadController=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadController){updatePending=true;maybeReload()}hadController=!!navigator.serviceWorker.controller});navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}

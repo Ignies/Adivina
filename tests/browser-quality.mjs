@@ -28,7 +28,7 @@ try{
  await page.locator('[data-config=lang]').selectOption('ca');
  await (async()=>{if(!await page.locator('[data-action=mode][data-value="1"]').isVisible())await page.locator('[data-action=launcher]').click();await page.locator('[data-action=mode][data-value="1"]').click()})();
  await page.locator('[data-config=wordLimit]').fill('1');await page.locator('[data-config=wordLimit]').press('Tab');
- await context.setOffline(true);await page.reload();if(await page.locator('.launcher-view').count())await (async()=>{if(!await page.locator('[data-action=mode][data-value="0"]').isVisible())await page.locator('[data-action=launcher]').click();await page.locator('[data-action=mode][data-value="0"]').click()})();await page.locator('.aaa-play').waitFor();
+ await context.setOffline(true);await page.reload();assert.equal(await page.locator('.launcher-view').count(),0,'setup must survive offline reload');await page.locator('.aaa-play').waitFor();
  assert.equal(await page.locator('[data-config=lang]').inputValue(),'ca');
  assert.equal(await page.locator('[data-config=wordLimit]').inputValue(),'1');
  await page.setViewportSize({width:844,height:390});
