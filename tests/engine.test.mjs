@@ -2,7 +2,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {GameEngine,scoreFor,summarize} from '../www/js/core/engine.mjs';
 import {normalize,loadConfig,saveConfig} from '../www/js/core/config.mjs';
-import {bank,wordsFor,clueFor} from '../www/js/data/content.mjs';
+import {bank,wordsFor,clueFor,kidsData} from '../www/js/data/content.mjs';
 const cats=Object.keys(bank),cfg=(x={})=>normalize({teams:['A','B'],seconds:60,question:10,wordLimit:3,...x},cats);
 function game(x={},pool=['a','b','c','d']){let g=new GameEngine({rng:()=>.5});assert.equal(g.start(cfg(x),pool),true);g.begin(0);g.advance(3000);return g}
 test('invalid configuration and storage migration',()=>{let c=normalize({lang:'xx',seconds:-1,question:0,wordLimit:999,teams:[],cats:['bad'],voiceVolume:0},cats);assert.equal(c.lang,'es');assert.equal(c.seconds,15);assert.equal(c.question,0);assert.equal(c.wordLimit,300);assert.equal(c.voiceVolume,0);assert.deepEqual(c.cats,[]);let m=new Map([['adivina-v2',JSON.stringify({lang:'ca',kids:true,question:20})]]),store={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};let a=loadConfig(store,cats);assert.equal(a.lang,'ca');assert.equal(a.kids,true);assert.equal(saveConfig(store,a),true);assert.deepEqual(loadConfig(store,cats),a)});
@@ -19,3 +19,5 @@ test('each locale has classic and kids content and kids clues',()=>{for(let lang
 
 test('configuration and completed ledger are immutable snapshots',()=>{let c=cfg({wordLimit:1}),g=new GameEngine();g.start(c,['a']);c.teams[0]='changed';c.voiceName.es='changed';assert.equal(g.cfg.teams[0],'A');assert.equal(g.cfg.voiceName.es,undefined);g.begin(0);g.advance(3000);g.answer('correct',4000);g.advance(4450);assert.ok(Object.isFrozen(g.results[0]));assert.ok(Object.isFrozen(g.results[0].entries));assert.ok(Object.isFrozen(g.results[0].stats));assert.equal(g.results[0].stats.score,15)});
 test('ranking preserves separate-round best streak and tied points',()=>{let g=game({wordLimit:1,rounds:2});for(let i=0;i<4;i++){if(i){g.begin(i*5000);g.advance(i*5000+3000)}g.answer('correct',i*5000+4000);g.advance(i*5000+4450);g.continue()}assert.equal(g.phase,'final');assert.equal(g.ranking[0].score,30);assert.equal(g.ranking[1].score,30);assert.equal(g.ranking[0].best,1);assert.equal(g.ranking[1].best,1)});
+
+test('educational deck contains at least 150 words per locale and all age bands have clues',()=>{assert.ok(kidsData.length>=150);for(let lang of ['es','ca','en']){let totals=[];for(let age of ['3-5','6-8','9-12']){let c=cfg({lang,kids:true,kidsAge:age}),words=cats.flatMap(k=>wordsFor(c,k));assert.ok(words.every(w=>clueFor(c,w)));assert.equal(new Set(words).size,words.length);totals.push(words.length)}assert.ok(totals[0]<totals[1]&&totals[1]<totals[2]);assert.ok(totals[2]>=150)}});
