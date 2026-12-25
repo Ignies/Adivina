@@ -96,3 +96,12 @@ main{padding:12px}h1,h2,h3{color:var(--rpg-ink);text-shadow:none;transform:none}
 .aaa-shell .aaa-quick-cell,.aaa-shell .aaa-limit-note,.aaa-shell .aaa-footer-info{background:#fffbed!important;color:#253b43!important}
 .aaa-shell .aaa-footer-info span{background:#fffbed!important}
 .aaa-shell .aaa-mode .aaa-mode-copy{background:transparent!important}
+
+/* Explicit colors for RPG screens, including browsers using dark preference. */
+.hub-shell.world-shell,.hub-shell.wild-shell{color-scheme:light;background:#f5f1df!important;color:#253b43!important;border:2px solid #536b70;border-radius:8px;padding:10px}
+.world-shell h1,.world-shell p,.world-shell label,.wild-shell h1,.wild-shell h2,.wild-shell .battle-log{color:#253b43!important}
+.world-shell .world-pad button,.wild-shell button{color:#253b43!important;background:#fffbed!important}
+.wild-shell .battle-moves{grid-template-columns:1fr 1fr!important;border-left:1px solid #536b70}
+.wild-shell .battle-moves button{min-height:38px!important;white-space:normal}
+.wild-shell .battle-arena{background:linear-gradient(#e5efdf 0 48%,#c4d9a6 49% 100%)!important}
+@media(prefers-color-scheme:dark){.hub-shell.world-shell,.hub-shell.wild-shell,.hub-shell.battle-shell{color-scheme:light!important;background:#f5f1df!important;color:#253b43!important}.hub-shell.battle-shell .retro-status{background:#fffce9!important;color:#253b43!important}.hub-shell.battle-shell section{background:#fffce9!important;color:#253b43!important}}
