@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {weatherAt,atmosphere} from '../www/js/ui/world-fx.mjs';test('weather cycle and decorative overlay',()=>{assert.equal(weatherAt(0),'clear');assert.equal(weatherAt(90),'rain');assert.match(atmosphere({steps:180}),/night/);assert.match(atmosphere({steps:90}),/aria-hidden="true"/)});

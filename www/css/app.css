@@ -130,3 +130,23 @@ html{color-scheme:light}body{color-scheme:light!important}body:has(.aaa-shell) .
 .world-pad button{touch-action:manipulation;border:2px solid #536b70!important;box-shadow:0 3px 0 #a2ae9e}
 
 .world-region{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fffbed;color:#253b43;border:2px solid #536b70;border-radius:6px;padding:6px 10px}.world-region small{display:block}.region-mini{width:92px;flex:none}.region-mini svg{display:block;width:100%;border:1px solid #536b70;border-radius:4px}
+
+/* Composited environmental effects; no per-frame JavaScript or WebGL dependency. */
+.world-map{position:relative;isolation:isolate;overflow:hidden}
+.world-fx,.world-fx>i{position:absolute;inset:0;pointer-events:none;display:block}
+.world-fx{z-index:5;overflow:hidden}
+.world-fx .cloud-shadows{inset:-45%;background:radial-gradient(ellipse at 25% 30%,#233e482d 0 9%,transparent 23%),radial-gradient(ellipse at 65% 65%,#233e4833 0 12%,transparent 29%);animation:cloud-drift 32s linear infinite;mix-blend-mode:multiply}
+.world-fx .world-light{background:radial-gradient(ellipse at 15% 0%,#fff2b844,transparent 65%);mix-blend-mode:screen}
+.world-fx.night .world-light{background:radial-gradient(circle at center,transparent 5%,#142b6250 70%);mix-blend-mode:multiply}
+.world-fx.rain .weather-particles{inset:-30%;background:repeating-linear-gradient(115deg,transparent 0 24px,#e2f6ff99 25px 26px,transparent 27px 49px);mask-image:repeating-linear-gradient(0deg,#000 0 12px,transparent 13px 32px);animation:rain-fall .7s linear infinite;opacity:.65}
+.world-fx.mist .weather-particles{background:linear-gradient(12deg,transparent,#e9f4e955,transparent);animation:mist-drift 12s ease-in-out infinite alternate}
+.world-fx.wind .weather-particles{background:repeating-linear-gradient(170deg,transparent 0 58px,#fff4cc55 59px 60px,transparent 61px 90px);animation:mist-drift 3s linear infinite}
+.world-tile.grass>svg g,.world-tile.tree>svg>path:nth-last-child(2){transform-origin:center bottom;animation:grass-sway 2.8s ease-in-out infinite alternate}
+.world-tile:nth-child(3n) svg g{animation-delay:-1.3s}
+.world-tile.water>svg{animation:water-shimmer 3s ease-in-out infinite alternate}
+@keyframes cloud-drift{from{transform:translate(-14%,-8%)}to{transform:translate(20%,15%)}}
+@keyframes rain-fall{to{transform:translate(-32px,64px)}}
+@keyframes mist-drift{from{transform:translateX(-15%)}to{transform:translateX(15%)}}
+@keyframes grass-sway{from{rotate:-2deg}to{rotate:3deg}}
+@keyframes water-shimmer{to{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.world-fx>i,.world-tile svg,.world-tile svg g,.world-tile svg path{animation:none!important}}
